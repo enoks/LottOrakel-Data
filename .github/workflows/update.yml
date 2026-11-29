@@ -43,6 +43,7 @@ jobs:
           git push
       # Rebuilds the LottOrakel web app with the new draws (prerendered statistics for crawlers).
       # Secret LOTTORAKEL_DISPATCH_TOKEN: fine-grained PAT, only enoks/LottOrakel, Contents: write.
+      # If it expires: draws are pushed, the run fails, no web build.
       - name: Trigger web build
         if: steps.update.outputs.message != ''
         env:

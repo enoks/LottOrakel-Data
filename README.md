@@ -38,9 +38,7 @@ Wednesday or Saturday). The daily run (05:00, `verify=true`) fails if a draw is 
 re-checks the last 3 draws against lotto.de and takes over corrections (commit "Correct draw(s) …").
 
 After a commit, the action triggers a build of the [LottOrakel](https://github.com/enoks/LottOrakel)
-web app (`repository_dispatch`, event `draws-updated`). This needs the secret
-`LOTTORAKEL_DISPATCH_TOKEN`: a fine-grained PAT for `enoks/LottOrakel` only, Contents: write.
-If it expires, the draws are still pushed, but the run fails and the web app is not rebuilt.
+web app (`repository_dispatch`, event `draws-updated`).
 
 ## Sources and license
 
