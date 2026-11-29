@@ -1,7 +1,8 @@
 # LottOrakel-Data
 
 All LOTTO 6aus49 draws since 9 October 1955 as JSON, updated automatically after each draw.
-Data source of the [LottOrakel](https://github.com/enoks/LottOrakel) app.
+Data source of the [LottOrakel](https://github.com/enoks/LottOrakel) app, live at
+<https://lottorakel.enoks.dev>.
 
 **Not an official offer** of LOTTO 6aus49, the DLTB or any state lottery. No guarantee of
 correctness – check your ticket with your lottery provider.
@@ -35,6 +36,11 @@ commits new draws ([`scripts/update.mjs`](scripts/update.mjs)): it closes
 gaps of up to 10 draws and validates every draw (6 distinct numbers 1–49, Superzahl 0–9,
 Wednesday or Saturday). The daily run (05:00, `verify=true`) fails if a draw is still missing the day after; it also
 re-checks the last 3 draws against lotto.de and takes over corrections (commit "Correct draw(s) …").
+
+After a commit, the action triggers a build of the [LottOrakel](https://github.com/enoks/LottOrakel)
+web app (`repository_dispatch`, event `draws-updated`). This needs the secret
+`LOTTORAKEL_DISPATCH_TOKEN`: a fine-grained PAT for `enoks/LottOrakel` only, Contents: write.
+If it expires, the draws are still pushed, but the run fails and the web app is not rebuilt.
 
 ## Sources and license
 
