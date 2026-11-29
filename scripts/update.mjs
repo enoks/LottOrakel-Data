@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 
 const FILE = new URL('../draws.json', import.meta.url);
+const README = new URL('../README.md', import.meta.url);
 const LATEST_URL = 'https://www.lotto.de/api/stats/entities.lotto/last';
 const DRAW_URL = 'https://www.lotto.de/api/stats/entities.lotto/draws';
 const MAX_GAP = 10; // more missing draws than this: something is off, don't guess
@@ -166,6 +167,9 @@ if (process.env.VERIFY === '1' && !corrected.length) summary(`Last ${VERIFY_COUN
 
 if (added.length || corrected.length) {
   writeFileSync(FILE, serialize(draws));
+  // The second line of the README example always shows the latest draw.
+  const readme = readFileSync(README, 'utf8');
+  writeFileSync(README, readme.replace(/^(\{"id":1,.*\n)\{.*\}$/m, `$1${JSON.stringify(draws.at(-1))}`));
   const message = [
     added.length && `Add draw(s) ${added.map((d) => d.date).join(', ')}`,
     corrected.length && `Correct draw(s) ${corrected.map((d) => d.date).join(', ')}`,
