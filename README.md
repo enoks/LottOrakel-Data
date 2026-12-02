@@ -14,7 +14,7 @@ correctness – check your ticket with your lottery provider.
 ```json
 [
 {"id":1,"date":"1955-10-09","numbers":[3,12,13,16,23,41],"superzahl":null},
-{"id":5068,"date":"2026-11-28","numbers":[10,13,15,27,35,45],"superzahl":3}
+{"id":5069,"date":"2026-12-02","numbers":[6,8,11,20,26,36],"superzahl":5}
 ]
 ```
 
